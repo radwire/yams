@@ -143,6 +143,23 @@ label input:not([type="checkbox"]):not([type="color"]),
 label select {
   width: 190px;
 }
+label.color {
+  position: relative;
+}
+.swatch {
+  width: 50px;
+  height: 27px;
+  padding: 0;
+}
+label input.anchor {
+  position: absolute;
+  right: min(240px, calc(100% - 30px));
+  top: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
 .row {
   display: flex;
   gap: 4px;

@@ -265,6 +265,30 @@ function field(label, obj, key, type = "text", extra = {}) {
     after?.();
   };
   if (list) input.setAttribute("list", list);
+  if (type === "color") {
+    // The picker popup anchors to the input, and at the panel's right edge
+    // it can open off screen. Keep the input hidden further left and let a
+    // swatch button open it, so the popup has room.
+    const swatch = el("button", {
+      type: "button",
+      className: "swatch",
+      ariaLabel: label,
+      title: label,
+      onclick: () =>
+        input.showPicker ? input.showPicker() : input.click(),
+    });
+    swatch.style.background = obj[key];
+    input.className = "anchor";
+    input.tabIndex = -1;
+    input.setAttribute("aria-hidden", "true");
+    input.removeAttribute("aria-label");
+    const update = input.oninput;
+    input.oninput = () => {
+      swatch.style.background = input.value;
+      update();
+    };
+    return el("label", { className: "color" }, label, swatch, input);
+  }
   return el("label", {}, label, input);
 }
 const btn = (textContent, onclick, title = textContent, disabled = false) =>
