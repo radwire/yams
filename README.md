@@ -83,13 +83,6 @@ I'm open to pull requests and [issues](https://github.com/radwire/yams/issues). 
 
 <br>
 
-## Todo
-
-- [ ] Publish to Firefox Add-ons from CD
-- [ ] Publish to other browser extension stores
-
-<br>
-
 ## Screenshots
 
 ![YAMS with the settings panel open](assets/previews/preview-02.png)
